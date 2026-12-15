@@ -76,6 +76,11 @@
                     Sign In
                 </button>
             </form>
+
+            <div class="mt-6 border-t border-slate-100 pt-4 text-center">
+                <div class="text-xs font-bold tracking-wider text-slate-800">DEVEMMZ</div>
+                <div class="mt-0.5 text-[10px] font-medium tracking-wide text-slate-500">SOFTWARE &bull; WEB &bull; IT SERVICES</div>
+            </div>
         </div>
     </body>
 </html>

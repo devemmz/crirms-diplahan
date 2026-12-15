@@ -130,8 +130,9 @@
                     @endif
                 </nav>
 
-                <div class="border-t border-white/10 px-4 py-3 text-xs text-blue-200/70">
-                    Zamboanga Sibugay, Philippines
+                <div class="border-t border-white/10 px-4 py-3 text-center">
+                    <div class="text-xs font-bold tracking-wider text-white">DEVEMMZ</div>
+                    <div class="mt-0.5 text-[10px] tracking-wide text-blue-200/75">SOFTWARE &bull; WEB &bull; IT SERVICES</div>
                 </div>
             </aside>
 
@@ -266,6 +267,16 @@
 
                     @yield('content')
                 </main>
+
+                <footer class="border-t border-slate-200 bg-white px-4 py-2.5 sm:px-6 lg:px-8">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+                        <span>CRIRMS &bull; Municipal Civil Registrar's Office, Diplahan, Zamboanga Sibugay</span>
+                        <span>
+                            <strong class="font-semibold text-slate-700">DEVEMMZ</strong>
+                            <span class="text-slate-400">&mdash; Software &bull; Web &bull; IT Services</span>
+                        </span>
+                    </div>
+                </footer>
             </div>
         </div>
         @stack('scripts')
