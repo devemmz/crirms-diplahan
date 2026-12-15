@@ -34,6 +34,10 @@ class SystemSettingsController extends Controller
 
         $changes = [];
         foreach ($validated['settings'] as $key => $value) {
+            if (str_starts_with((string) $key, 'brand.')) {
+                continue;
+            }
+
             $setting = SystemSetting::query()->where('setting_key', $key)->first();
             if ($setting !== null && $setting->setting_value !== $value) {
                 $changes[$key] = ['old' => $setting->setting_value, 'new' => $value];

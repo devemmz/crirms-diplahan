@@ -18,8 +18,6 @@ class SystemSettingsSeeder extends Seeder
             ['setting_key' => 'mcr.signatory_name', 'setting_value' => 'JOSEPH ABBEY F. VILLARUEL', 'setting_group' => 'organization', 'description' => 'Default Municipal Civil Registrar / OIC signatory name on Forms 1A, 2A, 3A'],
             ['setting_key' => 'mcr.signatory_title', 'setting_value' => 'OIC-Municipal Civil Registrar', 'setting_group' => 'organization', 'description' => 'Default signatory position title'],
             ['setting_key' => 'mcr.default_fee', 'setting_value' => 'P200.00', 'setting_group' => 'organization', 'description' => 'Default certification fee shown on Forms 1A, 2A, 3A'],
-            ['setting_key' => 'brand.name', 'setting_value' => 'DEVEMMZ', 'setting_group' => 'organization', 'description' => 'Software developer brand name'],
-            ['setting_key' => 'brand.tagline', 'setting_value' => 'SOFTWARE • WEB • IT SERVICES', 'setting_group' => 'organization', 'description' => 'Software developer brand tagline'],
             ['setting_key' => 'registry.number_padding', 'setting_value' => '6', 'setting_group' => 'registry', 'description' => 'Zero-padding length for internal sequence numbers'],
             ['setting_key' => 'documents.max_file_size_mb', 'setting_value' => '15', 'setting_group' => 'documents', 'description' => 'Maximum supporting document size in MB'],
             ['setting_key' => 'documents.max_batch_files', 'setting_value' => '10', 'setting_group' => 'documents', 'description' => 'Maximum files uploaded in one batch'],
