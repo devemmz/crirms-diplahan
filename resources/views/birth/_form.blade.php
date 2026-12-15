@@ -33,6 +33,10 @@
                 <label for="child_extension_name" class="block text-xs font-medium text-slate-700">Extension (Jr., III)</label>
                 <input id="child_extension_name" type="text" name="child_extension_name" value="{{ old('child_extension_name', $child?->recorded_extension_name) }}" class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
             </div>
+            <div>
+                <label for="child_prn" class="block text-xs font-medium text-slate-700">PRN (Optional)</label>
+                <input id="child_prn" type="text" name="child_prn" value="{{ old('child_prn', $child?->recorded_prn) }}" class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+            </div>
 
             <div>
                 <label for="sex_at_birth" class="block text-xs font-medium text-slate-700">Sex</label>

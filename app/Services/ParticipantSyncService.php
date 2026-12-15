@@ -41,6 +41,7 @@ class ParticipantSyncService
         int $sequence = 1,
         bool $createPersonIfMissing = true,
         ?string $birthDate = null,
+        ?string $relatedRoleCode = null,
     ): ?RecordParticipant {
         $fullName = $this->composeFullName($data);
         if ($fullName === '') {
@@ -48,6 +49,9 @@ class ParticipantSyncService
         }
 
         $role = ParticipantRole::query()->where('code', $roleCode)->firstOrFail();
+        $relatedRoleId = $relatedRoleCode !== null
+            ? ParticipantRole::query()->where('code', $relatedRoleCode)->value('id')
+            : null;
 
         $personId = isset($data['person_id']) && $data['person_id'] !== '' ? (int) $data['person_id'] : null;
 
@@ -68,11 +72,13 @@ class ParticipantSyncService
             'person_id' => $personId,
             'participant_role_id' => $role->id,
             'role_sequence' => $sequence,
+            'related_role_id' => $relatedRoleId,
             'recorded_first_name' => $data['first_name'] ?? null,
             'recorded_middle_name' => $data['middle_name'] ?? null,
             'recorded_last_name' => $data['last_name'] ?? null,
             'recorded_extension_name' => $data['extension_name'] ?? null,
             'recorded_full_name' => $fullName,
+            'recorded_prn' => ! empty($data['prn']) ? trim((string) $data['prn']) : null,
             'recorded_age' => isset($data['age']) && $data['age'] !== '' ? (string) $data['age'] : null,
             'recorded_sex' => $data['sex'] ?? null,
             'recorded_nationality' => $data['nationality'] ?? null,

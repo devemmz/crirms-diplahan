@@ -159,6 +159,7 @@ class DeathRegistrationService
             'middle_name' => $data['deceased_middle_name'] ?? null,
             'last_name' => $data['deceased_last_name'] ?? null,
             'extension_name' => $data['deceased_extension_name'] ?? null,
+            'prn' => $data['deceased_prn'] ?? null,
             'sex' => $data['deceased_sex'] ?? null,
             'age' => $data['age_years'] ?? null,
             'civil_status' => $data['civil_status'] ?? null,

@@ -34,6 +34,7 @@ class StoreBirthRequest extends FormRequest
             'child_middle_name' => ['nullable', 'string', 'max:100'],
             'child_last_name' => [$isVerify ? 'required' : 'nullable', 'string', 'max:100'],
             'child_extension_name' => ['nullable', 'string', 'max:32'],
+            'child_prn' => ['nullable', 'string', 'max:64'],
             'sex_at_birth' => [$isVerify ? 'required' : 'nullable', 'in:Male,Female'],
             'birth_date' => [$isVerify ? 'required' : 'nullable', 'date'],
             'birth_time' => ['nullable', 'string', 'max:16'],

@@ -64,7 +64,7 @@ class MarriageRegistrationController extends Controller
     public function show(RegistryRecord $marriage): View
     {
         $this->authorize('view', $marriage);
-        $marriage->load(['recordType', 'registryBook.registryOffice', 'marriageRecord.consents', 'participants.participantRole', 'participants.person', 'documents.documentType', 'documents.uploader', 'annotations.creator', 'auditTrails.user', 'creator', 'verifier', 'voider']);
+        $marriage->load(['recordType', 'registryBook.registryOffice', 'marriageRecord.consents', 'participants.participantRole', 'participants.relatedRole', 'participants.person', 'documents.documentType', 'documents.uploader', 'annotations.creator', 'auditTrails.user', 'certifications.issuer', 'creator', 'verifier', 'voider']);
 
         return view('marriage.show', [
             'record' => $marriage,
@@ -75,7 +75,7 @@ class MarriageRegistrationController extends Controller
     public function edit(RegistryRecord $marriage): View
     {
         $this->authorize('update', $marriage);
-        $marriage->load(['marriageRecord.consents', 'participants.participantRole', 'documents.documentType']);
+        $marriage->load(['marriageRecord.consents', 'participants.participantRole', 'participants.relatedRole', 'documents.documentType']);
 
         return view('marriage.edit', array_merge(
             ['record' => $marriage],

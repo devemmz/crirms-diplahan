@@ -32,6 +32,10 @@
                 <label class="block text-xs font-medium text-slate-700">Extension</label>
                 <input type="text" name="deceased_extension_name" value="{{ old('deceased_extension_name', $deceased?->recorded_extension_name) }}" class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
             </div>
+            <div>
+                <label class="block text-xs font-medium text-slate-700">PRN (PhilSys No.)</label>
+                <input type="text" name="deceased_prn" value="{{ old('deceased_prn', $deceased?->recorded_prn) }}" class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+            </div>
 
             <div>
                 <label class="block text-xs font-medium text-slate-700">Sex</label>

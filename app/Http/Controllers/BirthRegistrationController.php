@@ -64,7 +64,7 @@ class BirthRegistrationController extends Controller
     public function show(RegistryRecord $birth): View
     {
         $this->authorize('view', $birth);
-        $birth->load(['recordType', 'registryBook.registryOffice', 'birthRecord', 'participants.participantRole', 'participants.person', 'documents.documentType', 'documents.uploader', 'annotations.creator', 'auditTrails.user', 'creator', 'verifier', 'voider']);
+        $birth->load(['recordType', 'registryBook.registryOffice', 'birthRecord', 'participants.participantRole', 'participants.relatedRole', 'participants.person', 'documents.documentType', 'documents.uploader', 'annotations.creator', 'auditTrails.user', 'certifications.issuer', 'creator', 'verifier', 'voider']);
 
         return view('birth.show', [
             'record' => $birth,

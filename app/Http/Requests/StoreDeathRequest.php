@@ -34,6 +34,7 @@ class StoreDeathRequest extends FormRequest
             'deceased_middle_name' => ['nullable', 'string', 'max:100'],
             'deceased_last_name' => [$isVerify ? 'required' : 'nullable', 'string', 'max:100'],
             'deceased_extension_name' => ['nullable', 'string', 'max:32'],
+            'deceased_prn' => ['nullable', 'string', 'max:64'],
             'deceased_sex' => ['nullable', 'in:Male,Female'],
             'death_date' => [$isVerify ? 'required' : 'nullable', 'date'],
             'death_time' => ['nullable', 'string', 'max:16'],

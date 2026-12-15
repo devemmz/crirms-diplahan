@@ -11,9 +11,11 @@
     <body class="flex min-h-screen items-center justify-center bg-[#0f2342] px-4 py-10 antialiased">
         <div class="w-full max-w-md rounded-2xl bg-white p-8 shadow-xl">
             <div class="mb-6 text-center">
-                <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-700 text-lg font-bold text-white">
-                    CR
-                </div>
+                <img
+                    src="{{ asset('images/diplahan-seal.png') }}"
+                    alt="Seal of Diplahan, Zamboanga Sibugay"
+                    class="mx-auto mb-3 h-16 w-16 rounded-full border border-slate-200 bg-white p-0.5 shadow-xs"
+                >
                 <h1 class="text-xl font-bold text-slate-900">CRIRMS</h1>
                 <p class="mt-1 text-xs text-slate-500">
                     Civil Registration Information and Records Management System<br>
@@ -74,6 +76,17 @@
                     Sign In
                 </button>
             </form>
+
+            <div class="mt-6 border-t border-slate-100 pt-5 text-center">
+                <img
+                    src="{{ asset('images/devemmz-logo.png') }}"
+                    alt="DEVEMMZ — Software • Web • IT Services"
+                    class="mx-auto h-9 w-auto object-contain"
+                >
+                <p class="mt-1.5 text-[11px] font-medium text-slate-500">
+                    DEVEMMZ &mdash; Software &bull; Web &bull; IT Services
+                </p>
+            </div>
         </div>
     </body>
 </html>

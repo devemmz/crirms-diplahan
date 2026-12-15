@@ -50,6 +50,9 @@
         </div>
     </div>
 
+    {{-- Official Form 1A / 2A / 3A Certification Issuance --}}
+    <x-certification-issuance-panel :record="$record" />
+
     {{-- Void Action --}}
     @can('void', $record)
         <div class="rounded-xl border border-rose-200 bg-white p-4 shadow-xs" x-data="{ openVoid: false }">

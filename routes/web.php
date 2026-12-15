@@ -13,6 +13,7 @@ use App\Http\Controllers\MaintenanceController;
 use App\Http\Controllers\MarriageRegistrationController;
 use App\Http\Controllers\PersonController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RecordCertificationController;
 use App\Http\Controllers\RecordDocumentController;
 use App\Http\Controllers\RecordWorkflowController;
 use App\Http\Controllers\RegistryBookController;
@@ -53,6 +54,10 @@ Route::middleware(['auth', 'active'])->group(function (): void {
     Route::post('/records/{record}/verify', [RecordWorkflowController::class, 'verify'])->name('records.verify');
     Route::post('/records/{record}/void', [RecordWorkflowController::class, 'void'])->name('records.void');
     Route::post('/records/{record}/annotate', [RecordWorkflowController::class, 'annotate'])->name('records.annotate');
+
+    Route::post('/records/{record}/certifications', [RecordCertificationController::class, 'store'])->name('records.certifications.store');
+    Route::get('/certifications/{certification}/print', [RecordCertificationController::class, 'print'])->name('certifications.print');
+    Route::get('/certifications/{certification}/pdf', [RecordCertificationController::class, 'pdf'])->name('certifications.pdf');
 
     Route::get('/records/{record}/documents', [RecordDocumentController::class, 'index'])->name('records.documents.index');
     Route::post('/records/{record}/documents', [RecordDocumentController::class, 'store'])->name('records.documents.store');

@@ -54,15 +54,29 @@
         </div>
 
         <div>
-            <label for="{{ $prefix }}_age" class="block text-xs font-medium text-slate-700">Age</label>
+            <label for="{{ $prefix }}_age" class="block text-xs font-medium text-slate-700">Age / Date of Birth</label>
             <input
                 id="{{ $prefix }}_age"
                 type="text"
                 name="{{ $prefix }}_age"
                 value="{{ old("{$prefix}_age", $participant?->recorded_age) }}"
+                placeholder="e.g. 28 years old"
                 class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             >
         </div>
+
+        @if ($showCivilStatus)
+            <div>
+                <label for="{{ $prefix }}_prn" class="block text-xs font-medium text-slate-700">PRN (PhilSys No.)</label>
+                <input
+                    id="{{ $prefix }}_prn"
+                    type="text"
+                    name="{{ $prefix }}_prn"
+                    value="{{ old("{$prefix}_prn", $participant?->recorded_prn) }}"
+                    class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                >
+            </div>
+        @endif
 
         <div>
             <label for="{{ $prefix }}_nationality" class="block text-xs font-medium text-slate-700">Nationality</label>

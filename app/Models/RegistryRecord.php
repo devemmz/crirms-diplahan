@@ -104,6 +104,11 @@ class RegistryRecord extends Model
         return $this->hasMany(AuditTrail::class)->latest('created_at');
     }
 
+    public function certifications(): HasMany
+    {
+        return $this->hasMany(RecordCertification::class)->latest('id');
+    }
+
     public function isEditableDraft(): bool
     {
         return $this->status === RecordStatus::Draft;
@@ -119,11 +124,23 @@ class RegistryRecord extends Model
         return $this->status === RecordStatus::Void;
     }
 
-    public function participantByRole(string $roleCode, int $sequence = 1): ?RecordParticipant
+    public function participantByRole(string $roleCode, int $sequence = 1, ?string $relatedRoleCode = null): ?RecordParticipant
     {
         return $this->participants
-            ->first(fn (RecordParticipant $participant): bool => $participant->participantRole?->code === $roleCode
-                && $participant->role_sequence === $sequence);
+            ->first(function (RecordParticipant $participant) use ($roleCode, $sequence, $relatedRoleCode): bool {
+                $matchesRole = $participant->participantRole?->code === $roleCode
+                    && $participant->role_sequence === $sequence;
+
+                if (! $matchesRole) {
+                    return false;
+                }
+
+                if ($relatedRoleCode !== null) {
+                    return $participant->relatedRole?->code === $relatedRoleCode;
+                }
+
+                return $participant->related_role_id === null;
+            });
     }
 
     public function primarySubjectLabel(): string

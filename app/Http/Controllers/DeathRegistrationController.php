@@ -64,7 +64,7 @@ class DeathRegistrationController extends Controller
     public function show(RegistryRecord $death): View
     {
         $this->authorize('view', $death);
-        $death->load(['recordType', 'registryBook.registryOffice', 'deathRecord', 'participants.participantRole', 'participants.person', 'documents.documentType', 'documents.uploader', 'annotations.creator', 'auditTrails.user', 'creator', 'verifier', 'voider']);
+        $death->load(['recordType', 'registryBook.registryOffice', 'deathRecord', 'participants.participantRole', 'participants.relatedRole', 'participants.person', 'documents.documentType', 'documents.uploader', 'annotations.creator', 'auditTrails.user', 'certifications.issuer', 'creator', 'verifier', 'voider']);
 
         return view('death.show', [
             'record' => $death,

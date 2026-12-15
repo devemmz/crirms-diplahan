@@ -17,6 +17,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     'recorded_last_name',
     'recorded_extension_name',
     'recorded_full_name',
+    'recorded_prn',
     'recorded_age',
     'recorded_sex',
     'recorded_nationality',

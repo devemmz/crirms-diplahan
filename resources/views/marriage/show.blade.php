@@ -9,6 +9,10 @@
         $marriage = $record->marriageRecord;
         $groom = $record->participantByRole('GROOM');
         $bride = $record->participantByRole('BRIDE');
+        $groomMother = $record->participantByRole('MOTHER', 1, 'GROOM');
+        $groomFather = $record->participantByRole('FATHER', 1, 'GROOM');
+        $brideMother = $record->participantByRole('MOTHER', 2, 'BRIDE');
+        $brideFather = $record->participantByRole('FATHER', 2, 'BRIDE');
     @endphp
 
     <div class="space-y-6">
@@ -16,10 +20,12 @@
             <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
                 <h2 class="mb-3 border-b border-slate-100 pb-2 text-sm font-semibold uppercase tracking-wider text-slate-700">Contracting Parties</h2>
                 <dl class="grid grid-cols-2 gap-y-2 text-xs">
-                    <dt class="text-slate-500">Groom</dt><dd class="font-semibold text-slate-900">{{ $groom?->recorded_full_name ?? '—' }}</dd>
+                    <dt class="text-slate-500">Groom (PRN)</dt><dd class="font-semibold text-slate-900">{{ $groom?->recorded_full_name ?? '—' }} {{ $groom?->recorded_prn ? "({$groom->recorded_prn})" : '' }}</dd>
                     <dt class="text-slate-500">Groom Civil Status / Age</dt><dd>{{ $groom?->recorded_civil_status ?? '—' }} / {{ $groom?->recorded_age ?? '—' }}</dd>
-                    <dt class="text-slate-500">Bride</dt><dd class="font-semibold text-slate-900">{{ $bride?->recorded_full_name ?? '—' }}</dd>
+                    <dt class="text-slate-500">Groom Parents</dt><dd>{{ $groomMother?->recorded_full_name ?? '—' }} &amp; {{ $groomFather?->recorded_full_name ?? '—' }}</dd>
+                    <dt class="text-slate-500">Bride (PRN)</dt><dd class="font-semibold text-slate-900">{{ $bride?->recorded_full_name ?? '—' }} {{ $bride?->recorded_prn ? "({$bride->recorded_prn})" : '' }}</dd>
                     <dt class="text-slate-500">Bride Civil Status / Age</dt><dd>{{ $bride?->recorded_civil_status ?? '—' }} / {{ $bride?->recorded_age ?? '—' }}</dd>
+                    <dt class="text-slate-500">Bride Parents</dt><dd>{{ $brideMother?->recorded_full_name ?? '—' }} &amp; {{ $brideFather?->recorded_full_name ?? '—' }}</dd>
                 </dl>
             </div>
 

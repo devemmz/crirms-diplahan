@@ -179,6 +179,7 @@ class MarriageRegistrationService
             'first_name' => $data['groom_first_name'] ?? null,
             'middle_name' => $data['groom_middle_name'] ?? null,
             'last_name' => $data['groom_last_name'] ?? null,
+            'prn' => $data['groom_prn'] ?? null,
             'age' => $data['groom_age'] ?? null,
             'sex' => 'Male',
             'nationality' => $data['groom_nationality'] ?? null,
@@ -193,6 +194,7 @@ class MarriageRegistrationService
             'first_name' => $data['bride_first_name'] ?? null,
             'middle_name' => $data['bride_middle_name'] ?? null,
             'last_name' => $data['bride_last_name'] ?? null,
+            'prn' => $data['bride_prn'] ?? null,
             'age' => $data['bride_age'] ?? null,
             'sex' => 'Female',
             'nationality' => $data['bride_nationality'] ?? null,
@@ -201,6 +203,25 @@ class MarriageRegistrationService
             'residence' => $data['bride_residence'] ?? null,
             'occupation' => $data['bride_occupation'] ?? null,
         ]);
+
+        foreach ([
+            ['field' => 'groom_mother_name', 'role' => 'MOTHER', 'related' => 'GROOM', 'seq' => 1],
+            ['field' => 'groom_father_name', 'role' => 'FATHER', 'related' => 'GROOM', 'seq' => 1],
+            ['field' => 'bride_mother_name', 'role' => 'MOTHER', 'related' => 'BRIDE', 'seq' => 2],
+            ['field' => 'bride_father_name', 'role' => 'FATHER', 'related' => 'BRIDE', 'seq' => 2],
+        ] as $parentSpec) {
+            if (! empty($data[$parentSpec['field']])) {
+                $this->participantSync->createParticipant(
+                    $record,
+                    $parentSpec['role'],
+                    ['recorded_full_name' => $data[$parentSpec['field']]],
+                    $parentSpec['seq'],
+                    false,
+                    null,
+                    $parentSpec['related'],
+                );
+            }
+        }
 
         if (! empty($data['solemnizing_officer_name'])) {
             $this->participantSync->createParticipant($record, 'SOLEMNIZING_OFFICER', [

@@ -2,6 +2,10 @@
     $marriage = $record->marriageRecord;
     $groom = $record->participantByRole('GROOM');
     $bride = $record->participantByRole('BRIDE');
+    $groomMother = $record->participantByRole('MOTHER', 1, 'GROOM');
+    $groomFather = $record->participantByRole('FATHER', 1, 'GROOM');
+    $brideMother = $record->participantByRole('MOTHER', 2, 'BRIDE');
+    $brideFather = $record->participantByRole('FATHER', 2, 'BRIDE');
     $witness1 = $record->participantByRole('WITNESS', 1);
     $witness2 = $record->participantByRole('WITNESS', 2);
     $groomConsent = $marriage?->consents?->firstWhere('party', 'GROOM');
@@ -34,6 +38,31 @@
         :civil-statuses="$civilStatuses"
         :show-civil-status="true"
     />
+
+    {{-- Parents of Husband & Wife (Form 3A) --}}
+    <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
+        <h3 class="mb-4 border-b border-slate-100 pb-2 text-sm font-semibold uppercase tracking-wider text-slate-700">
+            Parents of Husband &amp; Wife (Form 3A)
+        </h3>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+                <label for="groom_mother_name" class="block text-xs font-medium text-slate-700">Husband's Mother</label>
+                <input id="groom_mother_name" type="text" name="groom_mother_name" value="{{ old('groom_mother_name', $groomMother?->recorded_full_name) }}" class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+            </div>
+            <div>
+                <label for="bride_mother_name" class="block text-xs font-medium text-slate-700">Wife's Mother</label>
+                <input id="bride_mother_name" type="text" name="bride_mother_name" value="{{ old('bride_mother_name', $brideMother?->recorded_full_name) }}" class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+            </div>
+            <div>
+                <label for="groom_father_name" class="block text-xs font-medium text-slate-700">Husband's Father</label>
+                <input id="groom_father_name" type="text" name="groom_father_name" value="{{ old('groom_father_name', $groomFather?->recorded_full_name) }}" class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+            </div>
+            <div>
+                <label for="bride_father_name" class="block text-xs font-medium text-slate-700">Wife's Father</label>
+                <input id="bride_father_name" type="text" name="bride_father_name" value="{{ old('bride_father_name', $brideFather?->recorded_full_name) }}" class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+            </div>
+        </div>
+    </div>
 
     {{-- Marriage Details --}}
     <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
