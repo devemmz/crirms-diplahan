@@ -2,8 +2,6 @@
     $isPdfMode = $isPdf ?? false;
     $sealPath = public_path('images/diplahan-seal.png');
     $sealDataUri = file_exists($sealPath) ? 'data:image/png;base64,'.base64_encode((string) file_get_contents($sealPath)) : null;
-    $logoPath = public_path('images/devemmz-logo.png');
-    $logoDataUri = file_exists($logoPath) ? 'data:image/png;base64,'.base64_encode((string) file_get_contents($logoPath)) : null;
 
     $issuanceDate = ($certification?->issuance_date ?? now())->format('F d, Y');
     $issuedTo = $certification?->issued_to ?? $defaultIssuedTo ?? 'THE REQUESTING PARTY';
@@ -249,14 +247,7 @@
     <body>
         @if (! $isPdfMode)
             <div class="toolbar no-print">
-                <div style="display:flex;align-items:center;gap:10px;">
-                    @if ($logoDataUri)
-                        <span style="background:#fff;padding:3px 8px;border-radius:5px;display:inline-flex;align-items:center;">
-                            <img src="{{ $logoDataUri }}" alt="DEVEMMZ" style="height:22px;width:auto;">
-                        </span>
-                    @endif
-                    <span>@yield('form-code') — {{ $record->registry_number }}</span>
-                </div>
+                <span>@yield('form-code') — {{ $record->registry_number }}</span>
                 <div class="toolbar-actions">
                     <button type="button" onclick="window.print()" class="btn btn-primary">Print Form</button>
                     @if ($certification)

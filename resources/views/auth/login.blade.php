@@ -76,17 +76,6 @@
                     Sign In
                 </button>
             </form>
-
-            <div class="mt-6 border-t border-slate-100 pt-5 text-center">
-                <img
-                    src="{{ asset('images/devemmz-logo.png') }}"
-                    alt="DEVEMMZ — Software • Web • IT Services"
-                    class="mx-auto h-9 w-auto object-contain"
-                >
-                <p class="mt-1.5 text-[11px] font-medium text-slate-500">
-                    DEVEMMZ &mdash; Software &bull; Web &bull; IT Services
-                </p>
-            </div>
         </div>
     </body>
 </html>

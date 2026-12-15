@@ -130,17 +130,8 @@
                     @endif
                 </nav>
 
-                <div class="border-t border-white/10 p-4">
-                    <div class="rounded-lg bg-white px-3 py-2 text-center shadow-xs">
-                        <img
-                            src="{{ asset('images/devemmz-logo.png') }}"
-                            alt="DEVEMMZ — Software • Web • IT Services"
-                            class="mx-auto h-8 w-auto object-contain"
-                        >
-                    </div>
-                    <div class="mt-2 text-center text-[11px] font-medium text-blue-200/80">
-                        Powered by DEVEMMZ &bull; Zamboanga Sibugay
-                    </div>
+                <div class="border-t border-white/10 px-4 py-3 text-xs text-blue-200/70">
+                    Zamboanga Sibugay, Philippines
                 </div>
             </aside>
 
@@ -275,17 +266,6 @@
 
                     @yield('content')
                 </main>
-
-                <footer class="border-t border-slate-200 bg-white px-4 py-3 sm:px-6 lg:px-8">
-                    <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
-                        <span>CRIRMS &bull; Municipal Civil Registrar's Office, Diplahan, Zamboanga Sibugay</span>
-                        <div class="flex items-center gap-2">
-                            <span class="text-slate-400">Built by</span>
-                            <img src="{{ asset('images/devemmz-logo.png') }}" alt="DEVEMMZ" class="h-5 w-auto object-contain">
-                            <span class="font-semibold text-slate-700">DEVEMMZ</span>
-                        </div>
-                    </div>
-                </footer>
             </div>
         </div>
         @stack('scripts')
