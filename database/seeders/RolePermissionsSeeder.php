@@ -13,7 +13,8 @@ class RolePermissionsSeeder extends Seeder
         $allPermissions = Permission::query()->pluck('id', 'name');
 
         $matrix = [
-            'Administrator' => $allPermissions->keys()->all(),
+            'Super Admin' => $allPermissions->keys()->all(),
+            'Administrator' => $allPermissions->keys()->reject(fn (string $name): bool => $name === 'licenses.manage')->values()->all(),
             'Registrar' => [
                 'dashboard.view',
                 'records.view', 'records.create', 'records.update', 'records.verify',

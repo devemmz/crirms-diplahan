@@ -18,6 +18,7 @@ class DemoUsersSeeder extends Seeder
         $demoPassword = (string) env('CRIRMS_DEMO_PASSWORD', 'Crirms@Local2026!');
 
         $accounts = [
+            ['username' => 'superadmin', 'name' => 'DEVEMMZ Super Administrator', 'email' => 'superadmin@devemmz.local', 'role' => 'Super Admin'],
             ['username' => 'sysadmin', 'name' => 'System Administrator', 'email' => 'sysadmin@diplahan.local', 'role' => 'Administrator'],
             ['username' => 'registrar', 'name' => 'Maria Elena Santos (MCR)', 'email' => 'registrar@diplahan.local', 'role' => 'Registrar'],
             ['username' => 'verifier', 'name' => 'Carlos Mendoza (Verifier)', 'email' => 'verifier@diplahan.local', 'role' => 'Verifier'],

@@ -35,7 +35,8 @@ class PermissionsSeeder extends Seeder
             ['name' => 'reports.export', 'module' => 'reports', 'description' => 'Export reports to PDF, Excel, and CSV'],
             ['name' => 'users.manage', 'module' => 'users', 'description' => 'Manage user accounts, roles, and access status'],
             ['name' => 'audit.view', 'module' => 'audit', 'description' => 'View system audit trails'],
-            ['name' => 'settings.manage', 'module' => 'settings', 'description' => 'Manage system settings and licensing'],
+            ['name' => 'settings.manage', 'module' => 'settings', 'description' => 'Manage system settings'],
+            ['name' => 'licenses.manage', 'module' => 'licensing', 'description' => 'Add, activate, and manage deployment licenses (Super Admin only)'],
             ['name' => 'backups.manage', 'module' => 'backups', 'description' => 'Create, verify, and download backups'],
         ];
 

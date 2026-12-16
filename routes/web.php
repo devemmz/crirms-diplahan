@@ -98,6 +98,7 @@ Route::middleware(['auth', 'active'])->group(function (): void {
     Route::get('/settings', [SystemSettingsController::class, 'index'])->name('settings.index');
     Route::put('/settings', [SystemSettingsController::class, 'update'])->name('settings.update');
     Route::post('/settings/licenses', [SystemSettingsController::class, 'storeLicense'])->name('settings.licenses.store');
+    Route::post('/settings/licenses/{license}/status', [SystemSettingsController::class, 'updateLicenseStatus'])->name('settings.licenses.status');
 
     Route::get('/backups', [BackupController::class, 'index'])->name('backups.index');
     Route::post('/backups', [BackupController::class, 'store'])->name('backups.store');

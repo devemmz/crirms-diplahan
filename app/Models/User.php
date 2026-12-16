@@ -76,13 +76,22 @@ class User extends Authenticatable
         return in_array($roleName, (array) $roles, true);
     }
 
+    public function isSuperAdmin(): bool
+    {
+        return $this->is_active && $this->role?->name === 'Super Admin';
+    }
+
     public function hasPermission(string $permission): bool
     {
         if (! $this->is_active || ! $this->role) {
             return false;
         }
 
-        if ($this->role->name === 'Administrator') {
+        if ($this->role->name === 'Super Admin') {
+            return true;
+        }
+
+        if ($this->role->name === 'Administrator' && $permission !== 'licenses.manage') {
             return true;
         }
 

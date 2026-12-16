@@ -54,7 +54,7 @@ class SystemSettingsController extends Controller
 
     public function storeLicense(Request $request): RedirectResponse
     {
-        $this->authorize('settings.manage');
+        $this->authorize('licenses.manage');
 
         $validated = $request->validate([
             'license_key' => ['required', 'string', 'max:128', 'unique:system_licenses,license_key'],
@@ -70,5 +70,20 @@ class SystemSettingsController extends Controller
         $this->auditTrail->log('licensing', 'LICENSE_ADDED', null, null, $license->toArray());
 
         return back()->with('status', "License \"{$license->license_key}\" recorded.");
+    }
+
+    public function updateLicenseStatus(Request $request, SystemLicense $license): RedirectResponse
+    {
+        $this->authorize('licenses.manage');
+
+        $validated = $request->validate([
+            'activation_status' => ['required', 'in:ACTIVE,EXPIRED,INACTIVE'],
+        ]);
+
+        $old = ['activation_status' => $license->activation_status];
+        $license->update($validated);
+        $this->auditTrail->log('licensing', 'LICENSE_STATUS_UPDATED', null, $old, $validated);
+
+        return back()->with('status', "License \"{$license->license_key}\" status updated to {$validated['activation_status']}.");
     }
 }

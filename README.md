@@ -14,7 +14,7 @@ CRIRMS is a web-based Civil Registration and Records Management System built wit
 - **Immutable Registry Snapshots:** Participant records (`record_participants`) preserve `recorded_full_name` and separate name components (`recorded_first_name`, `recorded_middle_name`, `recorded_last_name`, `recorded_extension_name`) as entered on the source certificate without automatic name splitting or silent overwriting from the Persons directory.
 - **Concurrency-Safe Registry Numbering:** `RegistryNumberService` uses database transactions and row locking (`lockForUpdate()`) on `registry_number_counters` scoped per `registry_book_id`. Issued numbers are never recycled on voiding, and manual overrides require explicit permission (`records.override_number`) plus a logged reason.
 - **Private Multi-Document Management:** Supporting documents (PDF, JPG, JPEG, PNG, TIFF) are stored on the private `local` filesystem (`storage/app/private/documents/`), verified by MIME/header and SHA-256 hash, served only through policy-checked preview/download routes, and detached softly with a mandatory reason.
-- **Role-Based Access Control (RBAC):** Five roles (`Administrator`, `Registrar`, `Verifier`, `Encoder`, `Viewer`) backed by granular permissions, account lockout, login throttling, security headers, and immutable audit trails.
+- **Role-Based Access Control (RBAC):** Six roles (`Super Admin`, `Administrator`, `Registrar`, `Verifier`, `Encoder`, `Viewer`) backed by granular permissions, account lockout, login throttling, security headers, and immutable audit trails. Licensing (`licenses.manage`) and `Super Admin` account management are restricted exclusively to `Super Admin`.
 - **Search, Persons, Locations & Maintenance:** Multi-criteria global search with CSV export, manual person linking, hierarchical PSGC location management (including Diplahan barangays and CSV import), and CRUD for all reference tables.
 - **Dashboard, Reports & Backups:** Real-time statistics and Chart.js visualizations, 18 operational reports exportable to PDF, Excel (`.xls`), CSV, and print view, plus private ZIP database/document backups with SHA-256 verification.
 
@@ -61,11 +61,12 @@ CRIRMS is a web-based Civil Registration and Records Management System built wit
    ```
    > **Note on Seeders:** In `local` or `testing` environments, `DemoUsersSeeder` creates sample accounts using `CRIRMS_DEMO_PASSWORD` (default local password: `Crirms@Local2026!`) and `DemoCivilRecordsSeeder` creates fictional sample records. In `production`, `DemoUsersSeeder` is skipped automatically unless explicitly enabled.
 
-5. **Provision Production Administrator:**
+5. **Provision Production Administrator / Super Admin:**
    ```powershell
    php artisan crirms:provision-admin
+   php artisan crirms:provision-admin --role="Super Admin"
    ```
-   Follow the interactive prompts to create an Administrator account with a strong password (minimum 12 characters).
+   Follow the interactive prompts to create an Administrator or Super Admin account with a strong password (minimum 12 characters).
 
 ---
 

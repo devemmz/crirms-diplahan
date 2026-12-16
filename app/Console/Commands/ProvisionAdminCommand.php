@@ -10,17 +10,25 @@ use Illuminate\Support\Facades\Hash;
 class ProvisionAdminCommand extends Command
 {
     protected $signature = 'crirms:provision-admin
+                            {--role=Administrator : Role name (Administrator or Super Admin)}
                             {--username= : Unique administrator username}
                             {--name= : Full name of the administrator}
                             {--email= : Optional email address}';
 
-    protected $description = 'Securely provision or update a production Administrator account without hard-coded passwords.';
+    protected $description = 'Securely provision or update a production Administrator or Super Admin account without hard-coded passwords.';
 
     public function handle(): int
     {
-        $role = Role::query()->where('name', 'Administrator')->first();
+        $roleName = (string) $this->option('role');
+        if (! in_array($roleName, ['Administrator', 'Super Admin'], true)) {
+            $this->error('Role must be "Administrator" or "Super Admin".');
+
+            return self::FAILURE;
+        }
+
+        $role = Role::query()->where('name', $roleName)->first();
         if ($role === null) {
-            $this->error('Administrator role not found. Run php artisan db:seed --class=RolesSeeder first.');
+            $this->error("{$roleName} role not found. Run php artisan db:seed --class=RolesSeeder first.");
 
             return self::FAILURE;
         }

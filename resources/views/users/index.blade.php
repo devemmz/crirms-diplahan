@@ -46,20 +46,24 @@
                             </td>
                             <td class="px-5 py-3 text-slate-500">{{ $account->last_login_at?->format('M j, Y H:i') ?? 'Never' }}</td>
                             <td class="px-5 py-3 text-right space-x-2">
-                                <a href="{{ route('users.edit', $account) }}" class="font-semibold text-blue-700 hover:underline">Edit</a>
-                                @if ($account->isLocked())
-                                    <form method="POST" action="{{ route('users.unlock', $account) }}" class="inline">
-                                        @csrf
-                                        <button type="submit" class="cursor-pointer font-semibold text-amber-700 hover:underline">Unlock</button>
-                                    </form>
-                                @endif
-                                @if (auth()->id() !== $account->id)
-                                    <form method="POST" action="{{ route('users.toggle', $account) }}" class="inline">
-                                        @csrf
-                                        <button type="submit" class="cursor-pointer font-semibold text-slate-700 hover:underline">
-                                            {{ $account->is_active ? 'Deactivate' : 'Activate' }}
-                                        </button>
-                                    </form>
+                                @if ($account->role?->name !== 'Super Admin' || auth()->user()?->isSuperAdmin())
+                                    <a href="{{ route('users.edit', $account) }}" class="font-semibold text-blue-700 hover:underline">Edit</a>
+                                    @if ($account->isLocked())
+                                        <form method="POST" action="{{ route('users.unlock', $account) }}" class="inline">
+                                            @csrf
+                                            <button type="submit" class="cursor-pointer font-semibold text-amber-700 hover:underline">Unlock</button>
+                                        </form>
+                                    @endif
+                                    @if (auth()->id() !== $account->id)
+                                        <form method="POST" action="{{ route('users.toggle', $account) }}" class="inline">
+                                            @csrf
+                                            <button type="submit" class="cursor-pointer font-semibold text-slate-700 hover:underline">
+                                                {{ $account->is_active ? 'Deactivate' : 'Activate' }}
+                                            </button>
+                                        </form>
+                                    @endif
+                                @else
+                                    <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-500">Protected</span>
                                 @endif
                             </td>
                         </tr>

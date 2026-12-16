@@ -6,6 +6,7 @@ use App\Models\Permission;
 use App\Models\Role;
 use App\Models\User;
 use App\Services\AuditTrailService;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -21,6 +22,7 @@ class UserManagementController extends Controller
     {
         $this->authorize('users.manage');
 
+        $actor = $request->user();
         $search = trim($request->string('search')->toString());
 
         $users = User::query()
@@ -30,8 +32,17 @@ class UserManagementController extends Controller
             ->paginate(15)
             ->withQueryString();
 
-        $roles = Role::query()->with('permissions')->orderBy('name')->get();
-        $permissions = Permission::query()->orderBy('module')->orderBy('name')->get();
+        $roles = Role::query()
+            ->with('permissions')
+            ->when(! $actor->isSuperAdmin(), fn ($q) => $q->where('name', '!=', 'Super Admin'))
+            ->orderBy('name')
+            ->get();
+
+        $permissions = Permission::query()
+            ->when(! $actor->isSuperAdmin(), fn ($q) => $q->where('name', '!=', 'licenses.manage'))
+            ->orderBy('module')
+            ->orderBy('name')
+            ->get();
 
         return view('users.index', [
             'users' => $users,
@@ -41,13 +52,13 @@ class UserManagementController extends Controller
         ]);
     }
 
-    public function create(): View
+    public function create(Request $request): View
     {
         $this->authorize('users.manage');
 
         return view('users.create', [
             'user' => new User(['is_active' => true]),
-            'roles' => Role::query()->orderBy('name')->get(),
+            'roles' => $this->assignableRolesFor($request->user()),
         ]);
     }
 
@@ -63,6 +74,9 @@ class UserManagementController extends Controller
             'password' => ['required', 'confirmed', Password::min(8)],
             'is_active' => ['nullable', 'boolean'],
         ]);
+
+        $targetRole = Role::query()->findOrFail($validated['role_id']);
+        $this->assertCanAssignRole($request->user(), $targetRole);
 
         $user = User::query()->create([
             'username' => $validated['username'],
@@ -82,19 +96,21 @@ class UserManagementController extends Controller
         return redirect()->route('users.index')->with('status', "User \"{$user->username}\" created.");
     }
 
-    public function edit(User $user): View
+    public function edit(Request $request, User $user): View
     {
         $this->authorize('users.manage');
+        $this->assertCanManageTargetUser($request->user(), $user);
 
         return view('users.edit', [
             'user' => $user,
-            'roles' => Role::query()->orderBy('name')->get(),
+            'roles' => $this->assignableRolesFor($request->user()),
         ]);
     }
 
     public function update(Request $request, User $user): RedirectResponse
     {
         $this->authorize('users.manage');
+        $this->assertCanManageTargetUser($request->user(), $user);
 
         $validated = $request->validate([
             'username' => ['required', 'string', 'max:64', 'alpha_dash', Rule::unique('users', 'username')->ignore($user->id)],
@@ -104,6 +120,9 @@ class UserManagementController extends Controller
             'password' => ['nullable', 'confirmed', Password::min(8)],
             'is_active' => ['nullable', 'boolean'],
         ]);
+
+        $targetRole = Role::query()->findOrFail($validated['role_id']);
+        $this->assertCanAssignRole($request->user(), $targetRole);
 
         $old = ['username' => $user->username, 'role_id' => $user->role_id, 'is_active' => $user->is_active];
 
@@ -133,6 +152,7 @@ class UserManagementController extends Controller
     public function toggleStatus(Request $request, User $user): RedirectResponse
     {
         $this->authorize('users.manage');
+        $this->assertCanManageTargetUser($request->user(), $user);
 
         if ($request->user()->id === $user->id) {
             return back()->withErrors(['user' => 'You cannot deactivate your own active session account.']);
@@ -146,9 +166,10 @@ class UserManagementController extends Controller
         return back()->with('status', "User \"{$user->username}\" status updated.");
     }
 
-    public function unlock(User $user): RedirectResponse
+    public function unlock(Request $request, User $user): RedirectResponse
     {
         $this->authorize('users.manage');
+        $this->assertCanManageTargetUser($request->user(), $user);
 
         $user->update(['failed_login_attempts' => 0, 'locked_until' => null]);
         $this->auditTrail->log('users', 'USER_UNLOCKED', null, null, ['username' => $user->username]);
@@ -160,17 +181,55 @@ class UserManagementController extends Controller
     {
         $this->authorize('users.manage');
 
+        if ($role->name === 'Super Admin' && ! $request->user()->isSuperAdmin()) {
+            abort(403, 'Only a Super Admin can modify Super Admin permissions.');
+        }
+
         $validated = $request->validate([
             'permissions' => ['nullable', 'array'],
             'permissions.*' => ['integer', 'exists:permissions,id'],
         ]);
 
+        $permissionIds = $validated['permissions'] ?? [];
+
+        if (! $request->user()->isSuperAdmin()) {
+            $protectedId = Permission::query()->where('name', 'licenses.manage')->value('id');
+            if ($protectedId !== null) {
+                $permissionIds = array_values(array_filter(
+                    $permissionIds,
+                    fn (int|string $id): bool => (int) $id !== (int) $protectedId
+                ));
+            }
+        }
+
         $old = $role->permissions()->pluck('name')->all();
-        $role->permissions()->sync($validated['permissions'] ?? []);
+        $role->permissions()->sync($permissionIds);
         $new = $role->permissions()->pluck('name')->all();
 
         $this->auditTrail->log('roles', 'ROLE_PERMISSIONS_UPDATED', null, ['role' => $role->name, 'permissions' => $old], ['role' => $role->name, 'permissions' => $new]);
 
         return back()->with('status', "Permissions updated for role \"{$role->name}\".");
+    }
+
+    protected function assignableRolesFor(User $actor): Collection
+    {
+        return Role::query()
+            ->when(! $actor->isSuperAdmin(), fn ($q) => $q->where('name', '!=', 'Super Admin'))
+            ->orderBy('name')
+            ->get();
+    }
+
+    protected function assertCanAssignRole(User $actor, Role $role): void
+    {
+        if ($role->name === 'Super Admin' && ! $actor->isSuperAdmin()) {
+            abort(403, 'Only a Super Admin can assign the Super Admin role.');
+        }
+    }
+
+    protected function assertCanManageTargetUser(User $actor, User $target): void
+    {
+        if ($target->role?->name === 'Super Admin' && ! $actor->isSuperAdmin()) {
+            abort(403, 'Only a Super Admin can manage Super Admin accounts.');
+        }
     }
 }
